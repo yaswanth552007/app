@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarineAI Hub - Oceanographic & Biodiversity Intelligence</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <a href="#" class="sidebar-brand">
+        <i class="lucide-waves"></i> MarineAI Hub
+      </a>
+      
+      <ul class="sidebar-menu">
+        <li class="menu-item active" data-tab="overview">
+          <a href="#"><i class="lucide-layout-dashboard"></i> <span>Overview</span></a>
+        </li>
+        <li class="menu-item" data-tab="ocean">
+          <a href="#"><i class="lucide-droplet"></i> <span>Ocean Data</span></a>
+        </li>
+        <li class="menu-item" data-tab="fisheries">
+          <a href="#"><i class="lucide-fish"></i> <span>Fisheries Catalog</span></a>
+        </li>
+        <li class="menu-item" data-tab="edna">
+          <a href="#"><i class="lucide-dna"></i> <span>eDNA Sequencer</span></a>
+        </li>
+        <li class="menu-item" data-tab="analytics">
+          <a href="#"><i class="lucide-brain-circuit"></i> <span>AI Analytics</span></a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <p>System Version: v2.4.0-beta</p>
+        <p>Connection: SECURE SSL</p>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Panel -->
+    <main class="main-panel">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Sidebar Menu">
+            <i class="lucide-menu"></i>
+          </button>
+          <h2 class="topbar-title">MarineAI Hub / Overview</h2>
+        </div>
+        
+        <div class="topbar-actions">
+          <div class="user-profile">
+            <div class="user-avatar">M</div>
+            <span>Guest Operator</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <div class="content-wrapper">
+        
+        <!-- SECTION 1: OVERVIEW / HOME -->
+        <section id="overview" class="tab-section active">
+          <!-- Hero Banner -->
+          <div class="dashboard-hero">
+            <div class="hero-content">
+              <span class="hero-tag"><i class="lucide-sparkles"></i> MoES Platform</span>
+              <h1>Unified Oceanographic, Fisheries & Molecular Biodiversity Platform</h1>
+              <p>Harnessing artificial intelligence, real-time chemical tracking, and environmental DNA metabarcoding to map marine biodiversity and forecast fisheries abundance.</p>
+              <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <button class="btn-primary-custom" onclick="document.querySelector('[data-tab=ocean]').click()">
+                  Explore Oceanography <i class="lucide-arrow-right"></i>
+                </button>
+                <button class="btn-secondary-custom" onclick="document.querySelector('[data-tab=analytics]').click()">
+                  Run Predictions <i class="lucide-cpu"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Statistics Counters Grid -->
+          <div class="grid-stats">
+            <div class="glass-card stat-card cyan">
+              <div class="stat-icon"><i class="lucide-database"></i></div>
+              <div class="stat-value" id="recordsCounter" data-target="1200">0+</div>
+              <div class="stat-label">Ocean Records</div>
+              <div class="stat-trend trend-up"><i class="lucide-arrow-up-right"></i> +12% this week</div>
+            </div>
+            
+            <div class="glass-card stat-card green">
+              <div class="stat-icon"><i class="lucide-fish"></i></div>
+              <div class="stat-value" id="speciesCounter" data-target="650">0+</div>
+              <div class="stat-label">Fish Species</div>
+              <div class="stat-trend trend-up"><i class="lucide-arrow-up-right"></i> Database updated</div>
+            </div>
+            
+            <div class="glass-card stat-card coral">
+              <div class="stat-icon"><i class="lucide-dna"></i></div>
+              <div class="stat-value" id="samplesCounter" data-target="450">0+</div>
+              <div class="stat-label">eDNA Samples</div>
+              <div class="stat-trend trend-up"><i class="lucide-arrow-up-right"></i> 14 Pending sequence</div>
+            </div>
+            
+            <div class="glass-card stat-card amber">
+              <div class="stat-icon"><i class="lucide-flame"></i></div>
+              <div class="stat-value" id="hotspotsCounter" data-target="50">0+</div>
+              <div class="stat-label">Biodiversity Hotspots</div>
+              <div class="stat-trend trend-down"><i class="lucide-arrow-down-right"></i> Critical monitoring</div>
+            </div>
+          </div>
+
+          <!-- Features Highlight & Initial Line Chart -->
+          <div class="grid-dashboard-sections">
+            <div class="glass-card">
+              <div class="card-header-custom">
+                <h3 class="card-title-custom"><i class="lucide-activity"></i> Fish Population Trend</h3>
+                <span class="badge-custom info">Real-time Model</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="fishChart"></canvas>
+              </div>
+            </div>
+
+            <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <h3 class="card-title-custom" style="margin-bottom: 16px;"><i class="lucide-info"></i> Quick Overview</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.6;">
+                  This ecosystem links chemical telemetry with bio-surveillance datasets. Click a feature card below to navigate directly to the specific dashboard view.
+                </p>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div class="glass-card" style="padding: 12px 16px; cursor: pointer; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.02);" onclick="document.querySelector('[data-tab=ocean]').click()">
+                  <i class="lucide-thermometer" style="color: var(--accent-cyan); font-size: 1.25rem;"></i>
+                  <div>
+                    <h4 style="font-size: 0.85rem; font-weight: 700;">Sensor Profiling</h4>
+                    <span style="font-size: 0.75rem; color: var(--text-secondary);">Physical & chemical metrics</span>
+                  </div>
+                </div>
+                <div class="glass-card" style="padding: 12px 16px; cursor: pointer; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.02);" onclick="document.querySelector('[data-tab=edna]').click()">
+                  <i class="lucide-sparkles" style="color: var(--accent-coral); font-size: 1.25rem;"></i>
+                  <div>
+                    <h4 style="font-size: 0.85rem; font-weight: 700;">Metabarcoding Sequence</h4>
+                    <span style="font-size: 0.75rem; color: var(--text-secondary);">Run molecular sample matches</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Quick Feature Navigation Cards -->
+          <div class="grid-features" style="margin-top: 40px;">
+            <div class="glass-card feature-card" onclick="document.querySelector('[data-tab=ocean]').click()">
+              <i class="lucide-droplet"></i>
+              <h3>Oceanography</h3>
+              <p>Analyze water temperature, salinity, and pH across different regions.</p>
+            </div>
+            <div class="glass-card feature-card" onclick="document.querySelector('[data-tab=fisheries]').click()">
+              <i class="lucide-fish"></i>
+              <h3>Fisheries</h3>
+              <p>Explore fish species abundance, trends, and seasonal distribution models.</p>
+            </div>
+            <div class="glass-card feature-card" onclick="document.querySelector('[data-tab=edna]').click()">
+              <i class="lucide-dna"></i>
+              <h3>eDNA Diagnostics</h3>
+              <p>Match DNA sequences directly to reference databases in real-time.</p>
+            </div>
+            <div class="glass-card feature-card" onclick="document.querySelector('[data-tab=analytics]').click()">
+              <i class="lucide-brain-circuit"></i>
+              <h3>AI Analytics</h3>
+              <p>Generate environmental forecasting reports using predictive models.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: OCEAN DATA -->
+        <section id="ocean" class="tab-section">
+          <div class="view-header">
+            <h1 class="view-title">Oceanographic Telemetry</h1>
+            <p class="view-desc">Monitor chemical and temperature sensor metrics across key marine research sectors.</p>
+          </div>
+
+          <div class="filter-row">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <span style="font-weight: 500; font-size:0.9rem; color: var(--text-secondary);">Select Sea Area:</span>
+              <select class="select-control" id="oceanRegionSelect" aria-label="Select Oceanic Region">
+                <option value="arabian-sea">Arabian Sea (West Coast)</option>
+                <option value="bay-of-bengal">Bay of Bengal (East Coast)</option>
+                <option value="indian-ocean">Equatorial Indian Ocean</option>
+              </select>
+            </div>
+            <span class="badge-custom success"><i class="lucide-refresh-cw"></i> Telemetry Live Feed</span>
+          </div>
+
+          <!-- Parameter Gauges -->
+          <div class="grid-ocean-params">
+            <div class="param-display-card glass-card">
+              <div class="param-info">
+                <span class="param-name">Sea Surface Temperature</span>
+                <div class="param-value-large"><span id="tempVal">0.0</span><span class="param-unit">°C</span></div>
+              </div>
+              <div class="gauge-wrapper">
+                <svg class="gauge-svg" viewBox="0 0 80 80">
+                  <circle class="gauge-bg" cx="40" cy="40" r="35"></circle>
+                  <circle class="gauge-fill" id="tempGaugeFill" cx="40" cy="40" r="35" stroke="#f43f5e" stroke-dasharray="220" stroke-dashoffset="220"></circle>
+                </svg>
+                <i class="lucide-thermometer" style="position:absolute; color:#f43f5e; font-size:1.2rem;"></i>
+              </div>
+            </div>
+
+            <div class="param-display-card glass-card">
+              <div class="param-info">
+                <span class="param-name">Salinity (PSU)</span>
+                <div class="param-value-large"><span id="salinityVal">0.0</span><span class="param-unit">ppt</span></div>
+              </div>
+              <div class="gauge-wrapper">
+                <svg class="gauge-svg" viewBox="0 0 80 80">
+                  <circle class="gauge-bg" cx="40" cy="40" r="35"></circle>
+                  <circle class="gauge-fill" id="salinityGaugeFill" cx="40" cy="40" r="35" stroke="#06b6d4" stroke-dasharray="220" stroke-dashoffset="220"></circle>
+                </svg>
+                <i class="lucide-droplet" style="position:absolute; color:#06b6d4; font-size:1.2rem;"></i>
+              </div>
+            </div>
+
+            <div class="param-display-card glass-card">
+              <div class="param-info">
+                <span class="param-name">Acidity Level</span>
+                <div class="param-value-large"><span id="phVal">0.00</span><span class="param-unit">pH</span></div>
+              </div>
+              <div class="gauge-wrapper">
+                <svg class="gauge-svg" viewBox="0 0 80 80">
+                  <circle class="gauge-bg" cx="40" cy="40" r="35"></circle>
+                  <circle class="gauge-fill" id="phGaugeFill" cx="40" cy="40" r="35" stroke="#10b981" stroke-dasharray="220" stroke-dashoffset="220"></circle>
+                </svg>
+                <i class="lucide-activity" style="position:absolute; color:#10b981; font-size:1.2rem;"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- History Chart -->
+          <div class="glass-card">
+            <div class="card-header-custom">
+              <h3 class="card-title-custom"><i class="lucide-trending-up"></i> Historical Telemetry Trends (6-Month Range)</h3>
+              <span style="font-size:0.8rem; color:var(--text-secondary);">Interval: Monthly</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="oceanTrendChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: FISHERIES CATALOG -->
+        <section id="fisheries" class="tab-section">
+          <div class="view-header">
+            <h1 class="view-title">Fisheries Census & Stock Directory</h1>
+            <p class="view-desc">Monitor species distribution, demographic status, and biomass shifts across regions.</p>
+          </div>
+
+          <div class="filter-row">
+            <div class="search-input-wrapper">
+              <i class="lucide-search"></i>
+              <input type="text" class="search-control" id="fishSearchInput" placeholder="Search by common name or taxonomic classification...">
+            </div>
+            
+            <div style="display:flex; gap:12px;">
+              <select class="select-control" id="fishFilterSelect" aria-label="Filter by stock status">
+                <option value="all">All Stocks</option>
+                <option value="abundant">Abundant</option>
+                <option value="stable">Stable</option>
+                <option value="vulnerable">Vulnerable</option>
+                <option value="depleted">Depleted</option>
+                <option value="overexploited">Overexploited</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Catalog List and Distribution charts -->
+          <div class="grid-dashboard-sections" style="margin-bottom: 32px;">
+            <div class="glass-card" style="padding: 0; overflow: hidden;">
+              <div class="card-header-custom" style="padding: 24px 24px 0 24px; margin-bottom: 16px;">
+                <h3 class="card-title-custom"><i class="lucide-list"></i> Target Species Inventory</h3>
+              </div>
+              <div class="table-responsive">
+                <table class="custom-table" id="fisheriesTable">
+                  <thead>
+                    <tr>
+                      <th>Species & Scientific Name</th>
+                      <th>Biotope / Zone</th>
+                      <th>Stock Status</th>
+                      <th>Trend Vector</th>
+                      <th>Thermal Range</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fisheriesTableBody">
+                    <!-- Loaded dynamically via app.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 32px;">
+              <div class="glass-card">
+                <div class="card-header-custom">
+                  <h3 class="card-title-custom"><i class="lucide-pie-chart"></i> Stock Composition</h3>
+                </div>
+                <div class="chart-container" style="height: 220px;">
+                  <canvas id="fishDistChart"></canvas>
+                </div>
+              </div>
+              
+              <div class="glass-card">
+                <div class="card-header-custom">
+                  <h3 class="card-title-custom"><i class="lucide-bar-chart-3"></i> Historical Catch Yield</h3>
+                </div>
+                <div class="chart-container" style="height: 220px;">
+                  <canvas id="fisheriesTrendChartView"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: eDNA SEQUENCER SIMULATOR -->
+        <section id="edna" class="tab-section">
+          <div class="view-header">
+            <h1 class="view-title">eDNA Diagnostics Lab</h1>
+            <p class="view-desc">Sequence environmental genetic markers to map hidden species diversity without capture.</p>
+          </div>
+
+          <div class="sequencer-grid">
+            <div class="glass-card">
+              <div class="card-header-custom">
+                <h3 class="card-title-custom"><i class="lucide-cpu"></i> Bio-Sequencing Console</h3>
+              </div>
+              
+              <div class="simulation-box">
+                <div class="dna-model-container">
+                  <div class="dna-helix">
+                    <div class="dna-strand"></div>
+                    <div class="dna-strand"></div>
+                    <div class="dna-strand"></div>
+                    <div class="dna-strand"></div>
+                    <div class="dna-strand"></div>
+                    <div class="dna-strand"></div>
+                    <div class="dna-strand"></div>
+                    <div class="dna-strand"></div>
+                    <div class="dna-strand"></div>
+                    <div class="dna-strand"></div>
+                  </div>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                  <label for="ednaSampleSelect" style="display:block; margin-bottom:8px; font-size:0.85rem; color:var(--text-secondary);">Select Local Ocean Sample Profile:</label>
+                  <select class="select-control" id="ednaSampleSelect" style="width: 100%;">
+                    <!-- Dynamically loaded -->
+                  </select>
+                </div>
+                
+                <button class="btn-primary-custom" id="runSequencerBtn" style="width: 100%; justify-content: center;">
+                  <i class="lucide-play"></i> Start Metabarcoding Pipeline
+                </button>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="sequencing-progress-container" id="sequencerProgressContainer">
+                <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:8px;">
+                  <span id="sequencingStatusLog">Initializing sequence chain...</span>
+                </div>
+                <div class="progress-bar-glow">
+                  <div class="progress-fill-glow" id="sequencerProgressFill"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Matches results -->
+            <div class="glass-card" id="ednaResultsCard" style="display: none;">
+              <div class="card-header-custom">
+                <h3 class="card-title-custom"><i class="lucide-dna"></i> Resolved Species Detections</h3>
+                <span class="badge-custom success">Match Resolved</span>
+              </div>
+              <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom: 16px;">
+                The genetic sequencer mapped reads against standard taxonomic references (COI and 12S mitochondrial genes):
+              </p>
+              
+              <div id="ednaMatchesList" style="display: flex; flex-direction: column; gap: 12px;">
+                <!-- Dynamically loaded -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: AI ANALYTICS & PREDICTIONS -->
+        <section id="analytics" class="tab-section">
+          <div class="view-header">
+            <h1 class="view-title">Predictive AI Insights</h1>
+            <p class="view-desc">Simulate species migration patterns and ecosystem health using environmental forecasting models.</p>
+          </div>
+
+          <div class="ai-panel-grid">
+            <!-- Parameter controls -->
+            <div class="glass-card ai-controls">
+              <h3 class="card-title-custom"><i class="lucide-sliders"></i> Model Input Vectors</h3>
+              
+              <div>
+                <label for="aiRegionSelect" style="display:block; margin-bottom:8px; font-size:0.85rem; color:var(--text-secondary);">Target Marine Basin:</label>
+                <select class="select-control" id="aiRegionSelect" style="width:100%;">
+                  <option value="arabian-sea">Arabian Sea (West Coast)</option>
+                  <option value="bay-of-bengal">Bay of Bengal (East Coast)</option>
+                  <option value="indian-ocean">Equatorial Indian Ocean</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="aiQuarterSelect" style="display:block; margin-bottom:8px; font-size:0.85rem; color:var(--text-secondary);">Forecast Timeframe:</label>
+                <select class="select-control" id="aiQuarterSelect" style="width:100%;">
+                  <option value="q3">2026 Q3 (Southwest Monsoon)</option>
+                  <option value="q4">2026 Q4 (Northeast Monsoon)</option>
+                </select>
+              </div>
+
+              <button class="btn-primary-custom" id="aiGenerateBtn" style="margin-top: 10px; width:100%; justify-content:center;">
+                <i class="lucide-brain-circuit"></i> Generate Predictive Report
+              </button>
+            </div>
+
+            <!-- Output Box -->
+            <div class="ai-output-box" id="aiOutputBox">
+              <!-- Loading Overlay -->
+              <div class="ai-loading-overlay" id="aiLoader">
+                <div class="pulse-spinner"></div>
+                <h4 style="font-weight: 700;">Running Deep Ocean Neural Net Model...</h4>
+                <p style="color:var(--text-muted); font-size:0.85rem;">Processing salinity gradient correlations & bio-migration vectors</p>
+              </div>
+
+              <div class="ai-output-header">
+                <div class="ai-badge"><i class="lucide-bot"></i> Predictive Engine v4.2</div>
+                <span style="font-size:0.8rem; color:var(--text-muted);">Model Confidence: 94.6%</span>
+              </div>
+
+              <div class="ai-output-content" id="aiOutputContent">
+                <h4 class="text-muted" style="margin-top: 50px; text-align:center;">
+                  Select model inputs on the left panel and click "Generate" to compute ecosystem predictions.
+                </h4>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Unified Footer -->
+      <footer class="dashboard-footer">
+        <div class="footer-credits">
+          Centre for Marine Living Resources and Ecology (CMLRE)
+        </div>
+        <div class="footer-agency">
+          Ministry of Earth Sciences (MoES), Government of India
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- CDN scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
